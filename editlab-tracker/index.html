@@ -4,13 +4,13 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>EditLab Tracker: fix your AI song on the Mac</title>
-  <meta name="description" content="Fix the one part of your AI song that went wrong, and keep the rest. EditLab Tracker splits a finished song into a project you can edit, with the vocal, the drums, and the bass, guitar and piano each on a track of its own. Works with Claude. Free on the Mac App Store; Pro is a one-time $24.99 USD." />
+  <meta name="description" content="Fix the one part of your AI song that went wrong, and keep the rest. EditLab Tracker splits a finished song into a song you can edit, with the vocal, its fizz, the bass and the drums on tracks of their own. Check Song lists what's wrong, and Tune it puts a sour note back in pitch. Works with Claude. Free on the Mac App Store; Pro is a one-time $24.99 USD." />
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://editlab.app/editlab-tracker/" />
   <meta property="og:site_name" content="EditLab" />
   <meta property="og:title" content="EditLab Tracker: fix your AI song, part by part" />
-  <meta property="og:description" content="Drop in a finished song and it comes back as a project that plays like the original, with every part on a track of its own. Fix the bar that went wrong, by hand or with Claude. Free on the Mac App Store." />
+  <meta property="og:description" content="Drop in a finished song and it comes back as a song you can edit that plays like the original. Find what's wrong, fix that one part, by hand or with Claude, and keep the rest. Free on the Mac App Store." />
   <meta property="og:image" content="https://editlab.app/assets/og.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <style>
@@ -77,12 +77,23 @@
       transform: translateX(-50%);
     }
     figure.small { width: min(calc(100vw - 2.5rem), 44rem); }
+    figure a, figure picture { display: block; }
+    .tap { display: none; }
+    @media (max-width: 40rem) { .tap { display: inline; } }
     figure img {
       display: block;
       width: 100%;
       height: auto;
       border-radius: 0.6rem;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+    }
+    figure video {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 0.6rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+      background: #0f1c18;
     }
     figcaption {
       max-width: 40rem;
@@ -121,7 +132,7 @@
     .facts li { padding: 0.55rem 0; border-top: 1px solid var(--rule); }
     .facts li:last-child { border-bottom: 1px solid var(--rule); }
     .facts strong { margin-right: 0.35rem; }
-    .links a { margin-right: 1rem; }
+    .links a { margin-right: 1rem; white-space: nowrap; }
   </style>
 </head>
 <body>
@@ -132,12 +143,21 @@
       <a href="privacy.html">Privacy</a>
     </nav>
     <h1>EditLab Tracker</h1>
-    <p class="meta">For the Mac · Version 1.8</p>
+    <p class="meta">For the Mac · Version 1.9.2</p>
     <p class="lead">Fix the one part of your AI song that went wrong. Keep the rest.</p>
     <p>
-      Drop in a finished song and it comes back as a project you can edit:
-      the vocal, the drums, and the bass, guitar and piano each on a track of
-      its own. Until you change something, it plays back just like the original.
+      Drop in a finished song and it comes back as a song you can edit. The
+      vocal gets a track of its own, and the AI fizz in it gets another, muted
+      from the start. The bass and the other instruments that can be told apart
+      get theirs, the drums come back as notes played with the song's own drum
+      sounds, and everything else comes back as loops of the original record.
+      Until you change something, it plays back like the original, without the
+      fizz.
+    </p>
+    <p>
+      Then ask for what you want in plain words, with Claude or in Tracker's
+      own ask bar: &ldquo;make the vocal louder&rdquo;, &ldquo;find
+      issues&rdquo;, &ldquo;add an arpeggio&rdquo;.
     </p>
     <p>
       <a class="btn" href="https://apps.apple.com/app/id6807879768">Get it on the Mac App Store</a>
@@ -145,49 +165,74 @@
     <p class="note">Free to download. Pro is a one-time $24.99 USD, with no subscription.</p>
 
     <figure>
-      <img src="split-song.jpg" width="1372" height="760" alt="A Toyota X song split in EditLab Tracker: the mixer's channels read LOOPS, VOCAL, FIZZ, BASS, GUITAR, PIANO and DRUMS, and the side view shows the loops, the vocal, its fizz and the bass as waveforms on lanes of their own." />
-      <figcaption>A Toyota X song, split: the vocal, its fizz, the bass, guitar, piano and drums, each on a track of its own.</figcaption>
+      <img src="tracker-1.9.2-preview.jpg" width="1920" height="1080" alt="EditLab Tracker 1.9.2 with a split song open, under the words “Split any song into its sounds”: the mixer's channels and the side view's lanes show the song's parts on tracks of their own." />
+      <figcaption>Tracker 1.9.2: split a song, find what's wrong, put a sour note back in tune.</figcaption>
     </figure>
 
     <h2>What you can do with it</h2>
     <ul class="uses">
       <li><strong>Fix the bar that went wrong</strong><span>Swap it for a clean pass from elsewhere in the song.</span></li>
-      <li><strong>Tame the fizz</strong><span>The buzzy grain on an AI vocal gets its own track.</span></li>
+      <li><strong>Find what's wrong</strong><span>Check Song lists clicks, dropouts, clipping and held notes that are off pitch.</span></li>
+      <li><strong>Put a sour note back in tune</strong><span>Tune it moves just that note. Timing and vibrato stay as sung.</span></li>
+      <li><strong>Tame the fizz</strong><span>The buzzy grain on an AI vocal gets its own track, already muted.</span></li>
       <li><strong>Make an instrumental</strong><span>Mute the vocal. Or solo it for an a cappella.</span></li>
-      <li><strong>Replace one part</strong><span>New drums or bass under the same vocal.</span></li>
+      <li><strong>Replace one part</strong><span>Mute it and write a new one, or ask for a bassline or an arpeggio.</span></li>
       <li><strong>Tidy the intro</strong><span>Cut stray sounds and start clean on the downbeat.</span></li>
+      <li><strong>See the song's key</strong><span>KEY shows the key heard in the record, dotted on the piano.</span></li>
+      <li><strong>Export in sync</strong><span>With Pro, a 24-bit WAV that lines up with the original recording.</span></li>
       <li><strong>Make a sample pack</strong><span>Export the song's sounds, with Pro.</span></li>
     </ul>
 
+    <figure>
+      <a href="check-song-1.9.2.webp"><img src="check-song-1.9.2.webp" width="2545" height="1244" loading="lazy" alt="Check Song's list for a song in EditLab Tracker: at 0:28 the vocal's held G4 is 44 cents flat, at 1:40 its held E3 is 40 cents sharp, each with Hear, Go to and Tune it buttons. Tune it says it will move just that note 44 cents up, with its timing and vibrato as sung, and that Command-Z takes it back." /></a>
+      <figcaption>Check Song found a held note 44 cents flat. Tune it moves just that note, and ⌘Z takes it back.<span class="tap"> Tap the picture to see it full size.</span></figcaption>
+    </figure>
+
     <section class="claude" id="claude">
-      <h2>Works with Claude</h2>
+      <h2>Ask Claude in plain words</h2>
       <p>
-        Link Tracker to the Claude app and ask in plain words: &ldquo;take the
-        drums out of the intro&rdquo;, &ldquo;make the chorus hit harder&rdquo;,
-        &ldquo;balance the mix&rdquo;. Each change lands in the grid as you
-        watch, and Edit ▸ Undo takes any of them back.
+        The easiest way in is to ask. Link Tracker to the Claude app and work
+        on the song together: &ldquo;take the drums out of the intro&rdquo;,
+        &ldquo;make the chorus hit harder&rdquo;, &ldquo;balance the
+        mix&rdquo;. Claude can open a song you point it to and change your
+        effects. Each change shows up in the song as you watch, and
+        Edit ▸ Undo takes any of them back.
+      </p>
+      <p>
+        Tracker's own ask bar takes plain words too: &ldquo;make the vocal
+        louder&rdquo;, &ldquo;mute the fizz&rdquo;, &ldquo;find issues&rdquo;,
+        &ldquo;add an arpeggio&rdquo;.
       </p>
       <p class="note">Help ▸ Use EditLab Tracker with Claude… · needs the Claude app for Mac · <a href="privacy.html#claude">what Claude sees</a></p>
     </section>
 
-    <figure class="small">
-      <img src="split-window.jpg" width="705" height="367" alt="The Split Audio into a New Song window: the song's sound pictured, vocal in pink, drums in orange and music in blue, and what the split will make: 28 four-bar loops, the drums as notes, the vocal on its own track and its fizz on another, and the bass, guitar and piano on their own tracks, at 92.2 BPM." />
-      <figcaption>Before it makes the song, the splitter says what it found.</figcaption>
+    <figure>
+      <a href="split-1.9.2.webp">
+        <picture>
+          <source media="(max-width: 40rem)" srcset="split-lanes-1.9.2.webp" width="800" height="277" />
+          <img src="split-1.9.2.webp" width="2236" height="1396" loading="lazy" alt="A finished song after a split in EditLab Tracker 1.9.2: lanes named LOOPS, VOCAL, FIZZ, BASS, GUITAR and PIANO show each part as its own waveform, with the drums as notes underneath." />
+        </picture>
+      </a>
+      <figcaption>A finished song, split: the vocal, its fizz, the bass, guitar, piano and drums, each on a track of its own.<span class="tap"> Tap the picture for the full view.</span></figcaption>
     </figure>
 
     <h2>The details</h2>
     <ul class="facts">
-      <li><strong>Free:</strong> three splits, editing, saving, the demo songs, and Claude.</li>
-      <li><strong>Pro, a one-time $24.99 USD:</strong> unlimited splits, WAV and M4A export, and sample packs.</li>
-      <li><strong>Also a full tracker:</strong> pattern grid, piano, sample editor, mixer, effects and automation.</li>
-      <li><strong>Needs</strong> macOS 14 or later. The vocal and instruments on their own tracks need Apple silicon and macOS 15.</li>
-      <li><strong>Private:</strong> it runs on your Mac. No account, and Tracker uploads nothing.</li>
+      <li><strong>Free:</strong> writing, editing, playing and saving songs, the demo songs, and Claude. Try the splitter on your own songs before you buy.</li>
+      <li><strong>Pro, a one-time $24.99 USD:</strong> unlimited splitting and every export: WAV, M4A, sounds and sample packs.</li>
+      <li><strong>Also a full tracker:</strong> the pattern grid and a side view of the same song, a piano, a mixer with meters, effect racks, automation you can see, and 83 built-in sounds.</li>
+      <li><strong>Needs</strong> macOS 14 or later. The vocal and instruments on their own tracks need Apple silicon and macOS 15 or later.</li>
+      <li><strong>Private:</strong> it runs on your Mac, with no account. Nothing is uploaded unless you link Tracker to Claude.</li>
     </ul>
 
     <h2>Featured in</h2>
     <p>
       <a href="https://aimusicnewsletter.substack.com/p/fix-the-song-keep-the-spark-a-q-and">&ldquo;Fix the Song, Keep the Spark&rdquo;</a>,
       AI Music Newsletter, October 2026.
+    </p>
+    <p>
+      <a href="https://jackrighteous.com/blogs/music-creation-process-guide/editlab-tracker-vocal-fizz-repair-developer-walkthrough">&ldquo;Fix AI Vocal Fizz Without Rebuilding the Song&rdquo;</a>,
+      Jack Righteous, November 2026. With audio: the vocal before and after.
     </p>
 
     <h2>For reviewers and creators</h2>
